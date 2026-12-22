@@ -1,7 +1,8 @@
 {
   "name": "bb-plugin-caffeinate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep the Mac awake from a button: 8 hours, 3 days or 7 days, optionally with the lid closed.",
+  "license": "MIT",
   "keywords": [
     "bb-plugin",
     "macos",

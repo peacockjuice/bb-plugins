@@ -51,3 +51,7 @@ sudo rm /etc/sudoers.d/bb-caffeinate
 npm install
 bb plugin build
 ```
+
+## License
+
+[MIT](LICENSE). Parts of the UI come from bb and shadcn/ui, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
