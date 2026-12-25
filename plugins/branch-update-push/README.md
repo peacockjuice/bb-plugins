@@ -23,7 +23,7 @@ works.
 ## Install
 
 ```sh
-bb plugin install https://github.com/peacockjuice/bb-plugin-branch-update-push.git
+bb plugin install git:github.com/peacockjuice/bb-plugins@main --plugin branch-update-push
 ```
 
 Requires bb 0.48 or later (tested on 0.52), Git, and access to origin that needs no password

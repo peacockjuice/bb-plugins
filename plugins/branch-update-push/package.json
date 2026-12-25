@@ -1,11 +1,12 @@
 {
   "name": "bb-plugin-branch-update-push",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Update, merge, push and force-push Git branches from the thread header, and find who last changed a line.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/peacockjuice/bb-plugin-branch-update-push.git"
+    "url": "git+https://github.com/peacockjuice/bb-plugins.git",
+    "directory": "plugins/branch-update-push"
   },
   "keywords": [
     "bb-plugin",

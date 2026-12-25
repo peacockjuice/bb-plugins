@@ -7,7 +7,7 @@ description: Explain the Branch Update & Push buttons in the thread header, or f
 
 The buttons run Git on the bb server. Push always needs the user's confirmation
 in its dialog. The plugin has no CLI. Settings and limits are in the
-[README](https://github.com/peacockjuice/bb-plugin-branch-update-push#readme).
+[README](https://github.com/peacockjuice/bb-plugins/tree/main/plugins/branch-update-push#readme).
 
 - Buttons are hidden in threads without a Git repository. When one is disabled, its
   tooltip gives the reason.
