@@ -11,28 +11,28 @@ its own.
 
 ## Install
 
-The plugins are in bb's public marketplace: open Settings → Plugins and search for a name, or install by id.
-
-| Plugin | Command |
-| --- | --- |
-| Caffeinate | `bb plugin install caffeinate@bb-community` |
-| Branch Update & Push | `bb plugin install branch-update-push@bb-community` |
-| Skill & Plugin Registry | `bb plugin install registry@bb-community` |
-
-You can also add this repository as a marketplace of its own:
+Add the collection to bb once, as a plugin marketplace:
 
 ```sh
 bb marketplace add git:github.com/peacockjuice/bb-plugins@main
-bb plugin install caffeinate@peacockjuice
 ```
 
-Or install the current `main` straight from git:
+The plugins then show up in Settings → Plugins and install by id:
+
+```sh
+bb plugin install caffeinate@peacockjuice
+bb plugin install branch-update-push@peacockjuice
+bb plugin install registry@peacockjuice
+```
+
+Or install one straight from git:
 
 ```sh
 bb plugin install git:github.com/peacockjuice/bb-plugins@main --plugin caffeinate
 ```
 
-bb builds a plugin on install. `bb plugin outdated` shows new releases, and `bb plugin update <id>` applies them.
+Each plugin tracks `main`: `bb plugin outdated` shows new commits, and `bb plugin update <id>` applies them. bb builds a
+plugin on install.
 
 ## Requirements
 

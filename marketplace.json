@@ -27,8 +27,7 @@
         "git": {
           "url": "https://github.com/peacockjuice/bb-plugins.git",
           "subdir": "plugins/caffeinate",
-          "range": ">=0.0.0",
-          "tagPrefix": "caffeinate/"
+          "ref": "main"
         }
       }
     },
@@ -53,8 +52,7 @@
         "git": {
           "url": "https://github.com/peacockjuice/bb-plugins.git",
           "subdir": "plugins/branch-update-push",
-          "range": ">=0.0.0",
-          "tagPrefix": "branch-update-push/"
+          "ref": "main"
         }
       }
     },
@@ -82,8 +80,7 @@
         "git": {
           "url": "https://github.com/peacockjuice/bb-plugins.git",
           "subdir": "plugins/registry",
-          "range": ">=0.0.0",
-          "tagPrefix": "registry/"
+          "ref": "main"
         }
       }
     }
