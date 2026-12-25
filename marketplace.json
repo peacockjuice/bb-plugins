@@ -1,0 +1,91 @@
+{
+  "$schema": "https://getbb.app/schemas/marketplace.schema.json",
+  "schemaVersion": 1,
+  "name": "peacockjuice",
+  "displayName": "Peacockjuice",
+  "description": "Plugins that keep a Mac awake, run Git from the thread header, and track agent skills and plugins.",
+  "plugins": [
+    {
+      "id": "caffeinate",
+      "displayName": "Caffeinate",
+      "description": "Keep the Mac awake from a button: 8 hours, 3 days or 7 days, optionally with the lid closed.",
+      "icon": {
+        "url": "./plugins/caffeinate/assets/coffee.svg"
+      },
+      "tags": [
+        "macos",
+        "caffeinate",
+        "keep-awake",
+        "sleep"
+      ],
+      "author": {
+        "name": "peacockjuice",
+        "github": "peacockjuice",
+        "url": "https://github.com/peacockjuice"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/peacockjuice/bb-plugins.git",
+          "subdir": "plugins/caffeinate",
+          "range": ">=0.0.0",
+          "tagPrefix": "caffeinate/"
+        }
+      }
+    },
+    {
+      "id": "branch-update-push",
+      "displayName": "Branch Update & Push",
+      "description": "Update, merge, push and force-push Git branches from the thread header, and find who last changed a line.",
+      "icon": "GitBranch",
+      "tags": [
+        "git",
+        "branch",
+        "merge",
+        "push",
+        "blame"
+      ],
+      "author": {
+        "name": "peacockjuice",
+        "github": "peacockjuice",
+        "url": "https://github.com/peacockjuice"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/peacockjuice/bb-plugins.git",
+          "subdir": "plugins/branch-update-push",
+          "range": ">=0.0.0",
+          "tagPrefix": "branch-update-push/"
+        }
+      }
+    },
+    {
+      "id": "registry",
+      "displayName": "Skill & Plugin Registry",
+      "description": "See where every agent skill and bb plugin came from, check for updates, and restore the previous version of a skill.",
+      "icon": {
+        "url": "./plugins/registry/assets/registry.svg"
+      },
+      "tags": [
+        "skills",
+        "agent-skills",
+        "updates",
+        "versions",
+        "rollback",
+        "github"
+      ],
+      "author": {
+        "name": "peacockjuice",
+        "github": "peacockjuice",
+        "url": "https://github.com/peacockjuice"
+      },
+      "source": {
+        "git": {
+          "url": "https://github.com/peacockjuice/bb-plugins.git",
+          "subdir": "plugins/registry",
+          "range": ">=0.0.0",
+          "tagPrefix": "registry/"
+        }
+      }
+    }
+  ]
+}

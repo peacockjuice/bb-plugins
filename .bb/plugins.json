@@ -1,0 +1,19 @@
+{
+  "$schema": "https://getbb.app/schemas/plugins.schema.json",
+  "schemaVersion": 1,
+  "name": "peacockjuice-bb-plugins",
+  "plugins": [
+    {
+      "name": "caffeinate",
+      "source": "./plugins/caffeinate"
+    },
+    {
+      "name": "branch-update-push",
+      "source": "./plugins/branch-update-push"
+    },
+    {
+      "name": "registry",
+      "source": "./plugins/registry"
+    }
+  ]
+}
