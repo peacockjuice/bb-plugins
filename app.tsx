@@ -4,6 +4,7 @@ import { definePluginApp, useRealtime, useRpc } from "@get-bb/plugin-sdk/app";
 import type { CaffeinateStatus, rpcContract } from "./server";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { describeWatch } from "@/lib/until-idle";
 
 const PRESETS = [
   { label: "8 hours", hours: 8 },
@@ -64,7 +65,10 @@ function useCaffeinate() {
 function CaffeinatePage() {
   const { rpc, status, error, busy, act } = useCaffeinate();
   const [lid, setLid] = useState<boolean | null>(null);
-  const lidClosed = lid ?? status?.defaultLidClosed ?? true;
+  const [untilIdleChoice, setUntilIdleChoice] = useState<boolean | null>(null);
+  // While a timer runs, the box shows and changes that session; otherwise it is the choice for the next start.
+  const untilIdle = status?.active ? status.untilIdle : (untilIdleChoice ?? status?.defaultUntilIdle ?? false);
+  const lidClosed = untilIdle || (lid ?? status?.defaultLidClosed ?? true);
   const [copied, setCopied] = useState(false);
 
   if (status === null) {
@@ -90,6 +94,7 @@ function CaffeinatePage() {
                   until {new Date(status.until).toLocaleString()} ·{" "}
                   {status.lidSleepDisabled ? "lid closed is fine" : "closing the lid will sleep the Mac"}
                 </div>
+                {status.watch ? <div className="text-muted-foreground">{describeWatch(status.watch)}</div> : null}
               </>
             ) : (
               <div className="font-medium text-muted-foreground">Off — the Mac sleeps normally</div>
@@ -103,7 +108,7 @@ function CaffeinatePage() {
               key={preset.hours}
               variant={status.active && status.hours === preset.hours ? "default" : "outline"}
               disabled={busy}
-              onClick={() => void act(() => rpc.call("start", { hours: preset.hours, lidClosed }))}
+              onClick={() => void act(() => rpc.call("start", { hours: preset.hours, lidClosed, untilIdle }))}
             >
               {preset.label}
             </Button>
@@ -117,9 +122,23 @@ function CaffeinatePage() {
           <input
             type="checkbox"
             checked={lidClosed}
+            disabled={untilIdle}
             onChange={(event) => setLid(event.target.checked)}
           />
           Keep awake with the lid closed
+        </label>
+        <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={untilIdle}
+            disabled={busy}
+            onChange={(event) => {
+              const enabled = event.target.checked;
+              setUntilIdleChoice(enabled);
+              if (status.active) void act(() => rpc.call("setUntilIdle", { enabled }));
+            }}
+          />
+          Turn off when bb threads finish
         </label>
 
         {error ? (
