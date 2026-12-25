@@ -12,7 +12,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/peacockjuice/bb-plugin-caffeinate.git"
+    "url": "git+https://github.com/peacockjuice/bb-plugins.git",
+    "directory": "plugins/caffeinate"
   },
   "type": "module",
   "scripts": {
@@ -32,7 +33,10 @@
     "app": "./app.tsx"
   },
   "bbMarketplace": {
-    "category": "utilities"
+    "category": "utilities",
+    "screenshots": [
+      "./screenshots/caffeinate.png"
+    ]
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",

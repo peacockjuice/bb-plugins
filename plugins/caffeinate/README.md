@@ -5,7 +5,7 @@ Keeps a Mac awake for a set time from a button in [bb](https://getbb.app), also 
 ## Install
 
 ```sh
-bb plugin install https://github.com/peacockjuice/bb-plugin-caffeinate.git
+bb plugin install git:github.com/peacockjuice/bb-plugins@main --plugin caffeinate
 ```
 
 Requires macOS and bb 0.50 or later.
